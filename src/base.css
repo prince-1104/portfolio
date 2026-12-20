@@ -1,0 +1,19 @@
+@font-face{font-family:Archivo;src:url(/archivo.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument;src:url(/serif.woff2) format('woff2');font-style:italic;font-display:swap}
+:root{font-family:Inter,Arial,sans-serif;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:20px}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,figure{margin:0}
+body{overflow-x:hidden}
+button,a,summary{color:inherit;background:none;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;letter-spacing:inherit;border:0;padding:0;color:inherit}
+button,a{transition:background-color .25s,color .25s,border-color .25s,transform .3s,box-shadow .3s}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+:focus-visible{outline:2px solid #bda5ff;outline-offset:4px}
+svg{display:block;flex:none;width:20px;height:20px;stroke-width:1.75}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.unavailable{margin:20vh auto;text-align:center}
+.unavailable button{padding:14px;margin-top:1em;background:#654ccb;border-radius:10px}
+body:has(dialog[open]){overflow:hidden}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}

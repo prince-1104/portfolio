@@ -1,0 +1,900 @@
+{
+  "profile": {
+    "firstName": "Prince",
+    "lastName": "Prasad",
+    "role": "Agentic AI Engineer",
+    "intro": "I build voice agents, document search and AI workflows at Noeticminds Consulting. My systems book appointments, handle refunds and find answers in complex documents.",
+    "availability": "Available for projects",
+    "available": true,
+    "location": "India",
+    "timeZone": "Asia/Kolkata",
+    "portrait": "/portrait.webp",
+    "alternatePortrait": "/avatar.jpg",
+    "logo": "/logo.webp",
+    "wordmark": "",
+    "resume": "/Prince-Prasad-Resume.pdf",
+    "email": "princeprasad.er1104@gmail.com",
+    "socials": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/prince-1104",
+        "icon": "github"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/prince1104/",
+        "icon": "linkedin"
+      },
+      {
+        "label": "X",
+        "url": "https://x.com/PrinceP71602699",
+        "icon": "x"
+      }
+    ],
+    "showClock": true
+  },
+  "appearance": {
+    "accent": "#b8a2ff",
+    "secondAccent": "#7cbeff",
+    "glow": "#7641ff",
+    "background": "#060610",
+    "motion": true,
+    "spaceship": true,
+    "speed": 1,
+    "starfield": true,
+    "lightOption": true,
+    "font": "Archivo",
+    "scenes": [
+      {
+        "name": "Hyperloop",
+        "shape": "Hyperloop",
+        "backgroundImage": "/coast.webp",
+        "description": "A stream of light accelerates through a magnetic ring."
+      },
+      {
+        "name": "Orbit",
+        "shape": "Orbit",
+        "backgroundImage": "",
+        "description": "Three intersecting orbits trace the paths of independent agents."
+      },
+      {
+        "name": "Helix",
+        "shape": "Helix",
+        "backgroundImage": "",
+        "description": "Twin strands trace a double helix, inspired by Doptonin."
+      }
+    ]
+  },
+  "highlights": [
+    {
+      "title": "Voice response time",
+      "value": "600–800 ms",
+      "description": "I switched Dialog to two-way audio streaming, cutting the wait from 3–5 seconds in testing.",
+      "linkLabel": "Explore Dialog",
+      "url": "#case-dialog"
+    },
+    {
+      "title": "Document search",
+      "value": "20 fields",
+      "description": "RFP Intelligence extracts bid requirements and links each answer to the source page.",
+      "linkLabel": "Explore RFP Intelligence",
+      "url": "#case-rfp"
+    },
+    {
+      "title": "CallPulse delivery",
+      "value": "Under 48 hours",
+      "description": "I built and delivered a call review platform for AutoAce in under two days.",
+      "linkLabel": "Explore CallPulse",
+      "url": "#case-audio"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Projects",
+      "kind": "work",
+      "id": "projects",
+      "inMenu": true,
+      "visible": true,
+      "menuLabel": "Work",
+      "intro": "",
+      "image": "",
+      "body": "",
+      "links": []
+    },
+    {
+      "title": "Tech stack",
+      "kind": "skills",
+      "id": "stack",
+      "inMenu": true,
+      "visible": true,
+      "menuLabel": "Skills",
+      "intro": "",
+      "image": "",
+      "body": "",
+      "links": []
+    },
+    {
+      "title": "Experience",
+      "kind": "experience",
+      "id": "experience",
+      "inMenu": true,
+      "visible": true,
+      "menuLabel": "Experience",
+      "intro": "",
+      "image": "",
+      "body": "",
+      "links": []
+    },
+    {
+      "title": "100x Build",
+      "kind": "venture",
+      "id": "build",
+      "inMenu": true,
+      "visible": true,
+      "menuLabel": "100x Build",
+      "intro": "",
+      "image": "",
+      "body": "",
+      "links": []
+    },
+    {
+      "title": "GitHub activity",
+      "kind": "activity",
+      "id": "activity",
+      "inMenu": false,
+      "visible": true,
+      "menuLabel": "GitHub",
+      "intro": "",
+      "image": "",
+      "body": "",
+      "links": []
+    },
+    {
+      "title": "Contact",
+      "kind": "contact",
+      "id": "contact",
+      "inMenu": false,
+      "visible": true,
+      "menuLabel": "Contact",
+      "intro": "",
+      "image": "",
+      "body": "",
+      "links": []
+    }
+  ],
+  "projects": [
+    {
+      "title": "Dialog",
+      "slug": "dialog",
+      "visible": true,
+      "category": "Voice & audio",
+      "client": "Noeticminds Consulting",
+      "date": "",
+      "summary": "A multilingual phone agent that books appointments, handles interruptions, and transfers calls to a person.",
+      "image": "",
+      "artwork": "voice",
+      "metric": "600–800 ms",
+      "caption": "Response time observed in local streaming tests",
+      "details": "I built Dialog at Noeticminds Consulting for businesses that handle customer requests by phone and chat. A caller can interrupt, reschedule an appointment or ask to speak to a person without starting over.",
+      "stack": "LangGraph · Twilio · Vobiz SIP · LiveKit · Deepgram · Sarvam TTS · Redis",
+      "linkLabel": "Vocalis on GitHub",
+      "url": "https://github.com/prince-1104/vocalis-VOIP",
+      "scenarios": [
+        {
+          "name": "Book a slot",
+          "steps": [
+            {
+              "title": "Listen",
+              "display": "Incoming call",
+              "result": "“Tuesday at three, please.”",
+              "description": "Twilio streams the call to a worker. Voice activity detection separates speech from pauses before transcription."
+            },
+            {
+              "title": "Check",
+              "display": "Calendar lookup",
+              "result": "Tuesday · 3:00 PM available",
+              "description": "The agent identifies the request and checks the calendar before offering a time."
+            },
+            {
+              "title": "Confirm",
+              "display": "Voice reply",
+              "result": "“You’re booked for Tuesday.”",
+              "description": "After the caller confirms, the booking tool saves the appointment. The agent reads the confirmation aloud."
+            }
+          ]
+        },
+        {
+          "name": "Caller interrupts",
+          "steps": [
+            {
+              "title": "Listen",
+              "display": "Agent speaking",
+              "result": "“Actually, make it Friday.”",
+              "description": "The caller interrupts while the agent reads back a proposed slot."
+            },
+            {
+              "title": "Stop",
+              "display": "Playback stopped",
+              "result": "Tuesday slot released",
+              "description": "Voice activity triggers a stop. The worker clears queued audio and drops the pending confirmation."
+            },
+            {
+              "title": "Revise",
+              "display": "New request",
+              "result": "“Would Friday at 3 work?”",
+              "description": "The agent checks Friday availability and asks for confirmation before writing a booking."
+            }
+          ]
+        }
+      ],
+      "architecture": [
+        {
+          "title": "Phone call",
+          "description": "Twilio streams audio over a bidirectional WebSocket to a dedicated Node.js worker."
+        },
+        {
+          "title": "Speech",
+          "description": "Silero detects speech boundaries. Deepgram returns partial and final transcripts."
+        },
+        {
+          "title": "Decision",
+          "description": "The agent selects a booking or handoff tool and checks the call state stored in Redis."
+        },
+        {
+          "title": "Reply",
+          "description": "Sarvam generates speech. The worker streams the reply back to the caller and stops if the caller interrupts."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Cutting the wait",
+          "description": "I replaced TwiML Gather with a bidirectional WebSocket stream. Deepgram could start transcribing while the caller was still talking. Response times dropped from 3–5 seconds to 600–800 ms in testing."
+        },
+        {
+          "title": "Handling interruptions",
+          "description": "A voice activity detector listens while the agent speaks. If the caller cuts in, the worker can stop the current reply and use the new request."
+        },
+        {
+          "title": "Protecting bookings",
+          "description": "Each call has a worker and a Redis heartbeat. Idempotency keys protect booking actions from duplicate retries. Vocalis is my related public voice platform."
+        }
+      ],
+      "benchmark": "",
+      "results": []
+    },
+    {
+      "title": "RFP Intelligence",
+      "slug": "rfp",
+      "visible": true,
+      "category": "Search",
+      "client": "Emplay",
+      "date": "Oct 2026",
+      "summary": "A bid search tool for Emplay that compares amendments, extracts 20 fields and cites the source page for each answer.",
+      "image": "",
+      "artwork": "search",
+      "metric": "55 cases",
+      "caption": "Retrieval evaluation set with 50 scored cases",
+      "details": "I built a retrieval-augmented generation (RAG) system for Emplay that extracts 20 fields from procurement bids. When an addendum changes a deadline, it checks both documents and cites the passage that supports the revised date.",
+      "stack": "Python · Tesseract OCR · Qdrant · BGE · BM25 · Cross-encoder reranking",
+      "linkLabel": "Source code",
+      "url": "https://github.com/prince-1104/RFP-Intelligence-Platform",
+      "scenarios": [
+        {
+          "name": "Amended bid",
+          "steps": [
+            {
+              "title": "Read",
+              "display": "Original bid · Page 7",
+              "result": "Bids due by 12 June",
+              "description": "The parser extracts text and tables from PDFs and HTML. OCR recovers scanned pages and preserves page references."
+            },
+            {
+              "title": "Search",
+              "display": "Addendum 2 · Page 1",
+              "result": "Deadline extended to 19 June",
+              "description": "Keyword and vector search find matching clauses. A reranker brings the most relevant passages to the top."
+            },
+            {
+              "title": "Cite",
+              "display": "Revised deadline",
+              "result": "19 June · Addendum 2, p. 1",
+              "description": "The extraction workflow checks the amendment against the original clause and attaches the updated source."
+            }
+          ]
+        },
+        {
+          "name": "Missing evidence",
+          "steps": [
+            {
+              "title": "Ask",
+              "display": "Question",
+              "result": "“What is bond AX-42?”",
+              "description": "A reviewer asks for a bond amount using an identifier absent from this bid."
+            },
+            {
+              "title": "Search",
+              "display": "Identifier check",
+              "result": "No matching clause",
+              "description": "Search within the selected bid. Similar clauses exist but none include the requested identifier."
+            },
+            {
+              "title": "Abstain",
+              "display": "Manual review",
+              "result": "Insufficient evidence",
+              "description": "Keep the field empty and request review instead of citing a different clause."
+            }
+          ]
+        }
+      ],
+      "architecture": [
+        {
+          "title": "Ingest",
+          "description": "Parse PDFs, HTML, and native tables. Run OCR on pages with no usable text."
+        },
+        {
+          "title": "Index",
+          "description": "Keep section-aware chunks and page references. Store dense and sparse representations in Qdrant."
+        },
+        {
+          "title": "Retrieve",
+          "description": "Combine BM25 and vector matches with reciprocal rank fusion. Optionally rerank candidates."
+        },
+        {
+          "title": "Verify",
+          "description": "Compare clauses across addenda, check the citation, and mark incomplete or unsupported fields for review."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Preserving the evidence",
+          "description": "I kept links from normalized text back to each source occurrence. An answer can point to the page where the clause actually appears, even if the same text occurs in two files."
+        },
+        {
+          "title": "Measuring retrieval",
+          "description": "In a 55-case evaluation with 50 scored cases, sparse search reached 0.786 Recall@5. Hybrid search with reranking scored 0.772. The reranker improved ranking quality at the cost of slower queries."
+        },
+        {
+          "title": "Leaving room for review",
+          "description": "A date without a time zone can still be incomplete. The workflow keeps partial fields visible so a reviewer can return to the original document."
+        }
+      ],
+      "benchmark": "50 scored queries from 55 cases. BM25 led on Recall@5. Reranking put more relevant results near the top ten but increased median CPU query time.",
+      "results": [
+        {
+          "label": "Dense",
+          "recall": "0.703",
+          "ranking": "0.659",
+          "latency": "58 ms"
+        },
+        {
+          "label": "BM25",
+          "recall": "0.786",
+          "ranking": "0.749",
+          "latency": "27 ms"
+        },
+        {
+          "label": "Hybrid",
+          "recall": "0.736",
+          "ranking": "0.741",
+          "latency": "44 ms"
+        },
+        {
+          "label": "Reranked",
+          "recall": "0.772",
+          "ranking": "0.765",
+          "latency": "1,675 ms"
+        }
+      ]
+    },
+    {
+      "title": "CallPulse",
+      "slug": "audio",
+      "visible": true,
+      "category": "Voice & audio",
+      "client": "AutoAce",
+      "date": "Aug 2026",
+      "summary": "An audio intelligence platform for AutoAce that flags long pauses, overlapping voices and background noise in recorded calls.",
+      "image": "",
+      "artwork": "audio",
+      "metric": "Under 48 hours",
+      "caption": "Time to deliver the call analysis platform for AutoAce in August 2026",
+      "details": "I built CallPulse for AutoAce to help reviewers find customer calls worth listening to. It measures silence, speech overlap and audio quality, flags background noise and estimates emotional tone.",
+      "stack": "FastAPI · FFmpeg · Silero VAD · AST · HuBERT · Celery · Redis · PostgreSQL",
+      "linkLabel": "Source code",
+      "url": "https://github.com/prince-1104/AI-Audio-Intelligence-Platform",
+      "scenarios": [
+        {
+          "name": "Speech overlap",
+          "steps": [
+            {
+              "title": "Decode",
+              "display": "Call recording",
+              "result": "Mono audio · 16 kHz",
+              "description": "A worker decodes each recording and resamples it to a consistent format for the speech models."
+            },
+            {
+              "title": "Detect",
+              "display": "Two voices",
+              "result": "Overlapping speech detected",
+              "description": "Speech detection separates talking from silence. The overlap model flags sections where multiple voices are audible."
+            },
+            {
+              "title": "Report",
+              "display": "Review flag",
+              "result": "Speech overlap · 00:08–00:11",
+              "description": "The worker combines timing, noise, and estimated tone in a structured report for CSV or JSON export."
+            }
+          ]
+        },
+        {
+          "name": "Long pause",
+          "steps": [
+            {
+              "title": "Decode",
+              "display": "Call recording",
+              "result": "16 kHz · 1 channel",
+              "description": "The worker prepares a mono recording for speech detection."
+            },
+            {
+              "title": "Detect",
+              "display": "Silence detected",
+              "result": "00:14 – 00:20",
+              "description": "The detector marks the stretch between the end of one speech segment and the start of the next."
+            },
+            {
+              "title": "Report",
+              "display": "Review flag",
+              "result": "6-second pause",
+              "description": "The silent interval goes into the call report so a reviewer can inspect that point in the recording."
+            }
+          ]
+        }
+      ],
+      "architecture": [
+        {
+          "title": "Queue",
+          "description": "FastAPI accepts a batch of recordings. Celery distributes independent tasks through Redis."
+        },
+        {
+          "title": "Prepare",
+          "description": "FFmpeg decodes and normalizes each recording. Silero marks regions of speech."
+        },
+        {
+          "title": "Analyze",
+          "description": "Audio event, overlap, and speech emotion models run on the appropriate parts of the recording."
+        },
+        {
+          "title": "Export",
+          "description": "The worker saves structured results to PostgreSQL and prepares CSV or JSON output."
+        }
+      ],
+      "notes": [
+        {
+          "title": "One upload, many recordings",
+          "description": "A ZIP upload becomes a batch of independent jobs. FFmpeg standardizes the files before the models run, so a reviewer can compare recordings from different sources."
+        },
+        {
+          "title": "Separating signals",
+          "description": "Silero detects speech, an audio spectrogram transformer looks for acoustic events, and HuBERT estimates tone. I keep those predictions separate from measured durations."
+        },
+        {
+          "title": "Recovering work",
+          "description": "Worker heartbeats help identify stalled jobs. Retrying a recording without duplicating the result keeps the final CSV consistent."
+        }
+      ],
+      "benchmark": "",
+      "results": []
+    },
+    {
+      "title": "AI Orchestrator",
+      "slug": "agents",
+      "visible": true,
+      "category": "Dev tools",
+      "client": "Personal project",
+      "date": "",
+      "summary": "A local MCP server that routes coding tasks between assistants while carrying context and checking quota.",
+      "image": "",
+      "artwork": "orbit",
+      "metric": "Local execution",
+      "caption": "Task state and routing history stored in SQLite",
+      "details": "I built a local tool that helps Claude Code delegate work to Cursor or Antigravity. It checks available quota and passes the task context along with the request.",
+      "stack": "Python · MCP · SQLite",
+      "linkLabel": "Source code",
+      "url": "https://github.com/prince-1104/ai-orchestrator",
+      "scenarios": [
+        {
+          "name": "Standard route",
+          "steps": [
+            {
+              "title": "Request",
+              "display": "Claude Code",
+              "result": "Review the failing tests",
+              "description": "Claude Code sends the task and workspace context to a local MCP server."
+            },
+            {
+              "title": "Route",
+              "display": "Availability check",
+              "result": "Cursor selected",
+              "description": "The router compares model availability, quota, and workspace permissions before choosing a worker."
+            },
+            {
+              "title": "Return",
+              "display": "Claude Code",
+              "result": "Review ready in context",
+              "description": "The orchestrator tracks the task and returns the worker’s response to the original session."
+            }
+          ]
+        },
+        {
+          "name": "Quota exhausted",
+          "steps": [
+            {
+              "title": "Check",
+              "display": "Provider check",
+              "result": "Quota unavailable",
+              "description": "A fresh quota check marks a shared model pool as exhausted."
+            },
+            {
+              "title": "Reroute",
+              "display": "Alternate worker",
+              "result": "Antigravity selected",
+              "description": "The router skips the exhausted pool and checks another authorized subscription."
+            },
+            {
+              "title": "Return",
+              "display": "Task complete",
+              "result": "Review returned to Claude",
+              "description": "The alternate worker receives the task context. The parent session reviews the response."
+            }
+          ]
+        }
+      ],
+      "architecture": [
+        {
+          "title": "Request",
+          "description": "Claude Code sends the current task and workspace to a local MCP server."
+        },
+        {
+          "title": "Check",
+          "description": "The router checks workspace permissions, authentication, model availability, and provider quota."
+        },
+        {
+          "title": "Delegate",
+          "description": "An eligible worker receives the request and its context. The orchestrator records the task in SQLite."
+        },
+        {
+          "title": "Inspect",
+          "description": "The parent session receives the output and can inspect failures, missing responses, and usage."
+        }
+      ],
+      "notes": [
+        {
+          "title": "Sharing task context",
+          "description": "The local MCP server passes the task, workspace, and relevant context to a coding worker. The original session stays responsible for reviewing its output."
+        },
+        {
+          "title": "Checking quota",
+          "description": "Models can share a subscription limit. When one exhausts the pool, the router avoids the entire group until a fresh check shows it is available."
+        },
+        {
+          "title": "Verifying completion",
+          "description": "A successful process exit alone can hide an empty result. I track execution status and worker output separately so a missing response is visible."
+        }
+      ],
+      "benchmark": "",
+      "results": []
+    }
+  ],
+  "moreProjects": [
+    {
+      "title": "Niyukti",
+      "description": "Recruitment and interview scheduling",
+      "url": "https://github.com/prince-1104/niyukti"
+    },
+    {
+      "title": "PostPilot AI",
+      "description": "LinkedIn scheduling and approvals",
+      "url": "https://github.com/prince-1104/PostPilot-AI"
+    },
+    {
+      "title": "OtpRelay",
+      "description": "One-time password forwarding",
+      "url": "https://github.com/prince-1104/OtpRelay"
+    },
+    {
+      "title": "Airline Demand Insights",
+      "description": "Route analytics and demand forecasting",
+      "url": "https://github.com/prince-1104/airline-demand-insights"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Agentic AI",
+      "tools": "LangGraph, LangChain, CrewAI, AutoGen, OpenAI Agents SDK, Pydantic AI, MCP, A2A protocol, Tool calling, Multi-agent systems, Human handoff, n8n",
+      "project": "agents"
+    },
+    {
+      "title": "LLMs & fine-tuning",
+      "tools": "Claude, OpenAI, Gemini, Hugging Face Transformers, PyTorch, LoRA / QLoRA, PEFT, vLLM, Ollama, Prompt engineering",
+      "project": "agents"
+    },
+    {
+      "title": "RAG & search",
+      "tools": "Hybrid search, Dense retrieval, BM25, RRF, Reranking, Qdrant, FAISS, Chroma, Tesseract OCR",
+      "project": "rfp"
+    },
+    {
+      "title": "Voice AI & telephony",
+      "tools": "LiveKit, Twilio, Vobiz, SIP trunking, Deepgram, Whisper, Sarvam TTS, Silero VAD, FFmpeg",
+      "project": "dialog"
+    },
+    {
+      "title": "LLMOps & evaluation",
+      "tools": "LangSmith, Langfuse, Ragas, MLflow, Guardrails, Retrieval evaluation",
+      "project": "rfp"
+    },
+    {
+      "title": "Full stack",
+      "tools": "Python, TypeScript, JavaScript, SQL, Bash, FastAPI, Node.js, Express, React, Next.js, Tailwind CSS, REST APIs, WebSockets, JWT, RBAC",
+      "project": "audio"
+    },
+    {
+      "title": "Data & messaging",
+      "tools": "PostgreSQL, Prisma, Redis, Kafka, Celery, BullMQ",
+      "project": "audio"
+    },
+    {
+      "title": "Cloud & DevOps",
+      "tools": "Docker, Kubernetes, Terraform, AWS, GCP, GitHub Actions, Nginx, Linux, Git, Playwright",
+      "project": "audio"
+    }
+  ],
+  "technologies": [
+    {
+      "name": "Python",
+      "logo": "/tools/Python.svg"
+    },
+    {
+      "name": "FastAPI",
+      "logo": "/tools/FastAPI.svg"
+    },
+    {
+      "name": "LangChain",
+      "logo": "/tools/LangChain.svg"
+    },
+    {
+      "name": "TypeScript",
+      "logo": "/tools/TypeScript.svg"
+    },
+    {
+      "name": "Next.js",
+      "logo": "/tools/Next.js.svg"
+    },
+    {
+      "name": "React",
+      "logo": "/tools/React.svg"
+    },
+    {
+      "name": "Node.js",
+      "logo": "/tools/Node.js.svg"
+    },
+    {
+      "name": "PostgreSQL",
+      "logo": "/tools/PostgreSQL.svg"
+    },
+    {
+      "name": "Redis",
+      "logo": "/tools/Redis.svg"
+    },
+    {
+      "name": "Docker",
+      "logo": "/tools/Docker.svg"
+    },
+    {
+      "name": "Git",
+      "logo": "/tools/Git.svg"
+    }
+  ],
+  "jobs": [
+    {
+      "company": "Noeticminds Consulting",
+      "role": "Agentic AI Engineer",
+      "dates": "Nov 2025 – Present",
+      "location": "Belagavi, India",
+      "open": true,
+      "achievements": [
+        {
+          "description": "I built Dialog, a voice and chat platform that supports English, Hindi, Hinglish and Kannada. Switching to two-way audio streaming cut response times from 3–5 seconds to 600–800 milliseconds."
+        },
+        {
+          "description": "My LangGraph agents verify identity before sensitive actions and can transfer a live call to a person. I connected Twilio and Vobiz SIP through a common interface so each business can choose its phone provider."
+        },
+        {
+          "description": "I also improved responsiveness by 40% on Niyukti, a recruitment platform, and improved query accuracy by 45% on SWASS’s document search system."
+        }
+      ]
+    },
+    {
+      "company": "Lexi",
+      "role": "Full Stack Developer Intern",
+      "dates": "May 2025 – Oct 2025",
+      "location": "Remote",
+      "open": false,
+      "achievements": [
+        {
+          "description": "I built and deployed a legal assistant that searches more than 1,000 documents using FastAPI, Express and FAISS. Evaluating answers against the source text and refining semantic search cut irrelevant responses by 40% and improved answer accuracy by 35%."
+        }
+      ]
+    },
+    {
+      "company": "FS Fin Solutions",
+      "role": "Software Developer Intern",
+      "dates": "Feb 2025 – Apr 2025",
+      "location": "Remote",
+      "open": false,
+      "achievements": [
+        {
+          "description": "I built an airline demand dashboard and a pipeline that processed more than 5,000 flight records a day. Automating data intake and validation reduced manual reconciliation by 40%."
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Hooghly Engineering and Technology College",
+      "degree": "B.Tech in Computer Science and Engineering · West Bengal",
+      "dates": ""
+    }
+  ],
+  "venture": {
+    "name": "Doptonin.ai",
+    "stage": "Early stage, building the founding team",
+    "question": "What if your locket could sense danger before you could call for help?",
+    "description": "Safety tech waits for you to press a button. Doptonin is a locket designed to read heart rate, skin response and movement against your own baseline, then quietly alert the people you trust.",
+    "goal": "We’re starting with signals that can be measured today. Hormone sensing is the long-term research goal, and I’m looking for a medical cofounder to help us get there.",
+    "image": "",
+    "links": [
+      {
+        "label": "Visit Doptonin",
+        "url": "https://doptonin.online/",
+        "icon": "arrow"
+      },
+      {
+        "label": "Email the team",
+        "url": "mailto:doptonin@gmail.com",
+        "icon": "mail"
+      }
+    ],
+    "demo": "pendant",
+    "steps": [
+      {
+        "title": "Sense",
+        "description": "The pendant rests on her skin and reads tiny chemical and body signals."
+      },
+      {
+        "title": "Compare",
+        "description": "Stress markers are checked against her own normal range, not an average."
+      },
+      {
+        "title": "Detect",
+        "description": "When several signals rise together, the pattern is flagged as possible danger."
+      },
+      {
+        "title": "Protect",
+        "description": "A quiet alert with her location goes to someone she trusts."
+      }
+    ],
+    "note": "Concept animation with illustrative signals. Hormone sensing from a pendant is our research goal, not a working product yet."
+  },
+  "moreVentures": [
+    {
+      "name": "Ameba.ai",
+      "visible": true,
+      "stage": "Idea stage, planning the technology",
+      "question": "What if you could see a workout working within days?",
+      "description": "You train for days and the mirror shows nothing, so it’s easy to lose heart. But inside the muscle, tiny changes that the eye can’t see may already be happening.",
+      "goal": "We’re planning our own technology to measure those micro changes in muscle and tissue, and turn them into progress people can see.",
+      "image": "",
+      "links": [
+        {
+          "label": "Talk to me about Ameba",
+          "url": "#contact",
+          "icon": "arrow"
+        }
+      ],
+      "demo": "muscle",
+      "steps": [
+        {
+          "title": "Train",
+          "description": "You finish a workout. From the outside, nothing looks different."
+        },
+        {
+          "title": "Scan",
+          "description": "Ameba looks inside the muscle, at a scale the eye can’t see."
+        },
+        {
+          "title": "Compare",
+          "description": "Each scan is matched with earlier ones to pick out tiny changes."
+        },
+        {
+          "title": "Show",
+          "description": "You see early progress, and a reason to keep going."
+        }
+      ],
+      "note": "Concept animation. The chart is illustrative, not measured data."
+    }
+  ],
+  "activity": {
+    "username": "@prince-1104",
+    "url": "https://github.com/prince-1104",
+    "start": "2025-12-21",
+    "contributions": "0,3,5,1,0,0,0,0,0,0,0,0,0,0,0,4,0,61,0,0,0,0,0,0,0,0,0,6,1,2,2,7,0,0,2,0,0,12,0,19,9,10,23,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,14,2,0,0,2,0,2,3,0,0,8,6,0,0,0,0,0,0,0,0,2,4,0,7,2,2,5,0,0,3,2,19,1,15,4,0,0,0,17,0,0,3,7,0,0,0,0,0,6,1,0,1,9,0,2,3,6,4,13,32,5,11,20,13,3,8,13,13,9,14,10,0,5,28,2,5,3,15,5,10,1,9,16,4,8,5,10,15,5,0,0,0,0,8,0,5,2,4,0,0,0,0,0,2,0,3,1,0,0,0,2,0,0,4,5,4,1,9,7,11,25,9,7,2,11,5,12,4,0,0,2,3,0,8,2,4,2,2,0,0,3,58,24,0,0,6,24,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,23,32,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,0,1,10,0,0,0,0,0,0,0,0,0,1,33,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,6,9,9,0,0,0,0,0,0,0,4,16,6,1,3,4,15,11,1,0,12,1,0,0,0,0,3,10,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,6,14,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,8,0,6,16,10,6,0,26,20,0,0,0,0,0"
+  },
+  "contact": {
+    "headline": "Let’s build something.",
+    "message": "Tell me what you want to build, who it’s for and when you’d like to launch.",
+    "subject": "Project inquiry",
+    "copyright": "© 2026 Prince Prasad",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/prince-1104",
+        "icon": "github"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/prince1104/",
+        "icon": "linkedin"
+      },
+      {
+        "label": "X",
+        "url": "https://x.com/PrinceP71602699",
+        "icon": "x"
+      }
+    ]
+  },
+  "labels": {
+    "contact": "Let’s talk",
+    "work": "View projects",
+    "resume": "Résumé",
+    "all": "All",
+    "moreProjects": "More projects",
+    "hideProjects": "Fewer projects",
+    "caseStudy": "Case study",
+    "next": "Next project",
+    "education": "Education",
+    "viewSkills": "View skills",
+    "hideSkills": "Hide skills",
+    "contributions": "contributions",
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "top": "Back to top",
+    "back": "Back to projects",
+    "demo": "Interactive simulation",
+    "play": "Play",
+    "pause": "Pause",
+    "design": "System architecture",
+    "notes": "Engineering decisions",
+    "benchmark": "Retrieval benchmark",
+    "method": "Method",
+    "recall": "Recall@5",
+    "ranking": "nDCG@10",
+    "median": "Median",
+    "search": "Search portfolio",
+    "empty": "No results",
+    "close": "Close",
+    "prevScene": "Previous scene",
+    "nextScene": "Next scene",
+    "theme": "Switch theme",
+    "switchPortrait": "Switch avatar",
+    "menu": "Menu",
+    "home": "Home",
+    "skip": "Skip to content"
+  },
+  "seo": {
+    "title": "Prince Prasad — Agentic AI Engineer",
+    "description": "Prince Prasad, Agentic AI Engineer at Noeticminds Consulting. Voice AI, RAG systems, and LLM agents.",
+    "image": "/coast.webp",
+    "favicon": "/mark.svg"
+  }
+}

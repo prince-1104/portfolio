@@ -1,0 +1,10 @@
+.git
+.openai
+.env*
+.local
+.neon
+tests
+node_modules
+dist
+*.log
+*.zip
