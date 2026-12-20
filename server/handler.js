@@ -54,6 +54,9 @@ export function handler(query) {
    if(get&&action==='content'){
      const [data]=await query('SELECT content,revision FROM prince_portfolio.site')
      if(!data)return error(503,'Portfolio is not configured')
+     // Browsers always ask again; Vercel answers from its nearest cache and refreshes it in the background.
+     res.setHeader('Cache-Control','public, max-age=0, must-revalidate')
+     res.setHeader('Vercel-CDN-Cache-Control','max-age=60, stale-while-revalidate=86400')
      return ok(data)
    }
    if(get&&action==='file'){

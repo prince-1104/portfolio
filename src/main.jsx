@@ -20,6 +20,9 @@ async function start(){
  }
  const preview=window.parent!==window && new URLSearchParams(location.search).has('preview')
  const page=import('./Portfolio.jsx')
+ // Fetch the hero's 3D code and default picture now, instead of after the content arrives.
+ import('./engine').catch(()=>{})
+ new Image().src='/coast.webp'
  if(preview){
    const {default:Portfolio}=await page
    addEventListener('message',e=>{
