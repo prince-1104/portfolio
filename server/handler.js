@@ -2,6 +2,7 @@ import {scrypt,randomBytes,timingSafeEqual} from 'node:crypto'
 import {promisify} from 'node:util'
 import {digest} from './db.js'
 import {storage,saveAsset,fetchAsset,deleteAsset,mediaUrl} from './storage.js'
+import {fetchCalendar} from './github.js'
 import {contentSchema} from '../src/validate.js'
 
 const derive=promisify(scrypt)
@@ -34,7 +35,7 @@ async function throttle(q,ip){
  return rows.every(r=>r.attempts <= (r.key==='global'?90:12))
 }
 function local(req){return !process.env.VERCEL && /^(?:127\.0\.0\.1|localhost)(?::\d+)?$/.test(req.headers.host||'')}
-export function handler(query) {
+export function handler(query,calendar=fetchCalendar) {
  return async (req,res)=>{
   const send=(status,data)=>{
     res.statusCode=status
@@ -58,6 +59,19 @@ export function handler(query) {
      res.setHeader('Cache-Control','public, max-age=0, must-revalidate')
      res.setHeader('Vercel-CDN-Cache-Control','max-age=60, stale-while-revalidate=86400')
      return ok(data)
+   }
+   if(get&&action==='activity'){
+     // The username comes from the published content, never from the visitor.
+     const [data]=await query("SELECT content->'activity'->>'username' AS username FROM prince_portfolio.site")
+     let fresh
+     try{fresh=await calendar(data?.username)}catch(e){
+       console.error('GitHub calendar unavailable',e.message)
+       return error(502,'GitHub activity is unavailable')
+     }
+     // Ask GitHub at most every six hours. An error is never cached, and the page keeps its saved counts.
+     res.setHeader('Cache-Control','public, max-age=0, must-revalidate')
+     res.setHeader('Vercel-CDN-Cache-Control','max-age=21600, stale-while-revalidate=604800')
+     return ok(fresh)
    }
    if(get&&action==='file'){
      const file=await fetchAsset(query,url.searchParams.get('id'))

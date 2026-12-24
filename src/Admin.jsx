@@ -15,7 +15,7 @@ const hints={
  sections:'Reorder sections, change menu labels or add a custom section with text, an image and links. Show or hide each section independently.',
  highlights:'These points open on the 3D illustration. Use #case- followed by a project slug to link to a case study.',
  projects:'Each project opens a case study. Keep its slug stable to preserve existing links. Categories create the project filters.',
- activity:'Enter one contribution count per day, separated by commas. The first count is for the start date.',
+ activity:'The chart updates from the public GitHub profile of this username, about every six hours. The counts saved here show only when GitHub cannot be reached: one per day, separated by commas, from the start date.',
  skills:'Enter the slug of a project to link a group to its case study.',
  labels:'Edit interface text, button labels, tooltips and accessibility labels.',
  media:'Files with a link are publicly readable. Upload only material you want to share. Maximum size per file is 3 MB.',
