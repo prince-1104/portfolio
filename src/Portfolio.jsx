@@ -221,7 +221,16 @@ function Career({doc}){
  </details>)}{!!doc.education.length&&<h3 className="edu">{doc.labels.education}</h3>}
  {doc.education.map((e,i)=><div className="listRow" key={i}><strong>{e.school}</strong><p>{e.degree}</p><time>{e.dates}</time></div>)}</>
 }
-function Activity({data,labels}){
+function Activity({data:saved,labels}){
+ const [live,setLive]=useState(null)
+ useEffect(()=>{
+   let current=true
+   // The saved counts show first, and stay if GitHub cannot be reached.
+   fetch('/api/portfolio?action=activity').then(r=>r.ok?r.json():null)
+     .then(fresh=>{if(current&&fresh?.contributions)setLive(fresh)}).catch(()=>{})
+   return()=>{current=false}
+ },[])
+ const data={...saved,...live}
  const values=data.contributions?data.contributions.split(',').map(Number):[]
  const stamp=i=>new Date(Date.parse(data.start)+i*86400000).toLocaleDateString('en-GB',{timeZone:'UTC',dateStyle:'medium'})
  return <><Link className="account" href={data.url}>{data.username}<ArrowUpRight/></Link>

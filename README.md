@@ -32,6 +32,10 @@ Optional Neon Object Storage variables are listed in `.env.example`. If they are
 
 After deployment, open `/admin`, use the setup key once, and then sign in with the password you choose. Content changes are validated and published atomically; the studio also keeps the previous published revision for a one-click restore.
 
+## GitHub chart
+
+The chart reads the public contribution calendar of the username set in the studio through `/api/portfolio?action=activity` (`server/github.js`). No token is needed. Vercel caches the answer for six hours. If GitHub is unreachable or changes its page, visitors see the counts saved in the studio.
+
 ## Content editing
 
 The public page is seeded from `server/seed.json`. Once the database is initialized, edit the live copy from `/admin` instead of changing the deployed bundle. The studio can edit profile, appearance, scenes, highlights, projects, skills, jobs, ventures and their demo steps, activity, contact, labels, and SEO metadata; it can also upload and remove supported media.
